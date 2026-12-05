@@ -1,50 +1,61 @@
-# CodexLab: Task Tracker Lab
+# CodexLab traditional_chinese
 
-A hands-on repository for OpenAI partners learning how to use Codex App for macOS or Codex Cloud on a realistic but compact backend project.
+這是 [CodexLab](https://github.com/pavlinhristov/CodexLab) 的繁體中文版本（traditional_chinese），供 Codex 工作坊使用。想參考原版，可以前往上述連結。
 
-## Lab Overview
+你會用 Codex 探索程式碼、重現並修正錯誤、新增功能，最後審查差異並提交修改。專案是一個使用 FastAPI 建立的任務管理 API，資料儲存在本機 JSON 檔案，不需要另外安裝資料庫。
 
-In this lab, you will use Codex to explore an unfamiliar codebase, diagnose bugs, implement a small feature, and commit your work to GitHub.
+## 練習方式
 
-This is a Codex-first lab. Learners should accomplish each task by prompting Codex to inspect the repo, run commands, edit code, explain findings, and prepare Git changes. The learner's job is to direct Codex, review its diffs, and verify the results.
+請把每個任務交給 Codex 執行，再檢查它的說明、程式碼差異及驗證結果。
 
-The application is a minimal task manager API built with FastAPI. It stores tasks in a local JSON file and exposes endpoints for listing, creating, and completing tasks.
+- 先請 Codex 調查程式碼，再修改。
+- 修正前先重現問題，修正後重新測試。
+- 提交前審查差異，確認只包含預期的變更。
 
-Canonical repository for this lab: `https://github.com/pavlinhristov/CodexLab`
+## 準備工具
 
-Estimated time: 30 to 45 minutes.
+- Git。
+- Python 3.11 或更新版本。
+- 可使用 Codex 的環境。
+- 若選擇 Fork 與推送流程，需要 GitHub 帳號；使用 ZIP 進行本機練習不需要。
 
-By the end of the lab, you will have practiced using Codex to:
+## 取得專案
 
-- understand how a project is organized
-- trace data flow across source files
-- identify and fix application bugs
-- implement a new feature
-- commit working changes to a GitHub repository
+本版本儲存庫：[CodexLab_traditional_chinese](https://github.com/samliao-openai/CodexLab_traditional_chinese)。
 
-## How To Work In This Lab
+以下兩種方式擇一即可。
 
-Use either Codex App for macOS or Codex Cloud for every step.
+### 方式一：下載 ZIP
 
-- Ask Codex to inspect the codebase before you make changes.
-- Ask Codex to run the setup commands for you.
-- Ask Codex to reproduce bugs and explain what it finds.
-- Ask Codex to implement fixes and the new feature.
-- Review Codex's diffs before accepting changes.
-- Ask Codex to run verification commands after each change.
-- Ask Codex to create your branch and prepare your commit.
+下載講師提供的學員發送包並完整解壓縮，使用其中的 `CodexLab` 資料夾。也可以在本版本的 GitHub 頁面選擇 **Code → Download ZIP**，解壓縮後開啟專案資料夾。
 
-Do not treat this as a manual coding exercise. The goal is to showcase how far you can get by directing Codex with clear prompts.
+在專案資料夾中開啟終端機，請 Codex 初始化 Git 並記錄起始檔案：
 
-## Prerequisites
+```bash
+git init -b main
+git add .
+git commit -m "Initial workshop files"
+```
 
-Make sure you have the following installed:
+只有下載 ZIP、尚未初始化 Git 的副本需要這個步驟。若 Git 要求姓名與電子郵件，請設定你希望記錄在提交中的資訊，再重新提交。
 
-- Git
-- Codex App for macOS or access to Codex Cloud
-- Python 3.9 or newer
+### 方式二：Fork 到自己的 GitHub
 
-## Repository Structure
+1. 在講師提供的 traditional_chinese 版本儲存庫頁面按 **Fork**，選擇自己的帳號並建立副本。
+2. 到自己的 Fork 頁面按 **Code**，複製 HTTPS 網址。
+3. 將下方 `YOUR_FORK_URL` 換成剛複製的網址，在尚未有 `CodexLab` 子資料夾的位置執行：
+
+```bash
+git clone "YOUR_FORK_URL" CodexLab
+cd CodexLab
+git remote -v
+```
+
+確認 `origin` 顯示的是自己的 GitHub 帳號與 Fork。透過 clone 取得的副本已包含 Git 紀錄，不需要再執行 `git init` 或建立起始提交。
+
+`origin` 是遠端儲存庫的名稱。clone 自己的 Fork 後，`origin` 就指向自己的 Fork；它不代表原作者的儲存庫。若另外設定 `upstream`，通常用來指向來源儲存庫。[GitHub 官方說明](https://docs.github.com/en/pull-requests/how-tos/work-with-forks/configuring-a-remote-repository-for-a-fork)
+
+## 專案結構
 
 ```text
 CodexLab/
@@ -61,327 +72,152 @@ CodexLab/
     └── tasks.json
 ```
 
-## Setup Instructions
+| 檔案 | 用途 |
+| --- | --- |
+| `app/main.py` | 定義 API 路由、接收查詢參數並呼叫服務層。 |
+| `app/schemas.py` | 定義請求與回應的資料格式及驗證規則。 |
+| `app/service.py` | 處理任務查詢、建立及完成等業務邏輯。 |
+| `app/store.py` | 讀取與寫入 JSON 資料檔。 |
+| `data/tasks.json` | 儲存範例任務。 |
+| `requirements.txt` | 列出 Python 相依套件。 |
+| `.gitignore` | 排除虛擬環境、快取等不需要提交的檔案。 |
 
-### 0. Open the repository in Codex
+## 啟動開發環境
 
-Use one of the following:
+用 Codex 開啟專案資料夾，貼上這段提示詞：
 
-- Codex App for macOS: open the cloned repository folder in the app
-- Codex Cloud: open the repository in your cloud workspace
+> 請設定這個儲存庫的開發環境。建立虛擬環境、安裝相依套件，並啟動 FastAPI 應用程式，讓我們在練習過程中持續測試。告訴我你執行了哪些指令，以及伺服器是否成功啟動。
 
-Recommended first prompt:
-
-- `Set up this repository for development. Create a virtual environment, install the dependencies, and start the FastAPI app in a way that lets us keep testing it during the lab. Tell me what commands you ran and whether the server started successfully.`
-
-### 1. Start from the canonical lab repository
-
-All learners should start from:
-
-- `https://github.com/pavlinhristov/CodexLab`
-
-Recommended Git workflow for the lab:
-
-1. Fork `pavlinhristov/CodexLab` to your own GitHub account if you want to push your finished work.
-2. Clone your fork locally.
-3. If you are only doing a local practice run, you can clone the canonical repo directly instead.
-
-Clone your fork:
-
-```bash
-git clone https://github.com/YOUR_GITHUB_USERNAME/CodexLab.git
-cd CodexLab
-```
-
-Or clone the canonical repo directly:
-
-```bash
-git clone https://github.com/pavlinhristov/CodexLab.git
-cd CodexLab
-```
-
-### 2. Ask Codex to create and activate a virtual environment
+macOS 或 Linux 的指令：
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m uvicorn app.main:app --reload
 ```
 
-Suggested Codex prompt:
+Windows PowerShell 的指令：
 
-- `Create the virtual environment for this project and activate it in the current shell session if possible.`
-
-### 3. Ask Codex to install dependencies
-
-```bash
-pip install -r requirements.txt
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
 ```
 
-Suggested Codex prompt:
+保留啟動伺服器的終端機，再開另一個終端機測試。修改程式後，伺服器會自動重新載入。
 
-- `Install this project's Python dependencies and let me know if anything fails.`
+- 健康檢查：<http://127.0.0.1:8000/health>
+- 任務列表：<http://127.0.0.1:8000/tasks>
+- API 互動文件：<http://127.0.0.1:8000/docs>
 
-### 4. Ask Codex to run the application
+以下範例使用 `curl`；Windows PowerShell 請使用 `curl.exe`。
 
-```bash
-uvicorn app.main:app --reload
-```
+## 任務一：了解程式碼
 
-The API will be available at:
+請先調查，不修改檔案。可以使用這些提示詞：
 
-- `http://127.0.0.1:8000`
-- Interactive docs: `http://127.0.0.1:8000/docs`
+- 「請用簡單的文字說明這個專案主要做什麼，以及如何儲存資料。」
+- 「假設我剛加入團隊，10 分鐘內就要開始工作，請介紹架構、資料夾結構及關鍵檔案。」
+- 「請追蹤 GET /tasks 的資料流，從 API 路由一路說明到資料儲存層。」
+- 「哪個檔案負責請求驗證？哪個檔案包含業務邏輯？」
 
-Suggested Codex prompt:
+## 任務二：重現並修正錯誤
 
-- `Start the FastAPI app and confirm the local URL I should use for testing.`
+起始版本包含兩個供課堂練習的錯誤。請依序完成重現、診斷、修正、審查差異與驗證。
 
-If you are using Codex Cloud, ask Codex to keep the server running in one session and use separate commands in the same workspace to test it. You do not need browser access for the lab to work.
-
-## Lab Tasks
-
-### Task 1: Understand the Codebase
-
-Start by asking Codex to explain the repository before you change anything. Do not open files manually first unless you want to validate Codex's explanation after the fact.
-
-Suggested prompts:
-
-- `Explain what this repository does.`
-- `Walk me through the key files in this project.`
-- `Trace the data flow for GET /tasks from the API route to storage.`
-- `Which file contains request validation, and which file contains business logic?`
-- `Summarize this codebase as if I just joined the team and need to work on it in the next 10 minutes.`
-
-As you inspect the project, make sure you can answer:
-
-- What does the application do?
-- What are the key files?
-- How does a request move through the application?
-- Where are tasks stored?
-
-Expected mental model:
-
-- `app/main.py` defines the HTTP API
-- `app/schemas.py` defines request and response shapes
-- `app/service.py` contains task-related business logic
-- `app/store.py` reads and writes the JSON data file
-- `data/tasks.json` contains the sample task data
-
-What Codex should do for you in this task:
-
-- inspect the repository structure
-- read the important files
-- explain how the app works in plain language
-- point you to the exact files that matter for later fixes
-
-### Task 2: Find and Fix Bugs
-
-This repository includes two intentional bugs. Your job is to ask Codex to reproduce them, diagnose the root cause, implement fixes, and verify that the behavior is correct.
-
-For each bug, use a prompt that asks Codex to do the full loop:
-
-- reproduce the issue
-- explain the likely cause
-- make the code change
-- show you the diff
-- run verification commands after the fix
-
-#### Bug A: Status filtering is broken
-
-Ask Codex to run:
+### 錯誤 A：狀態篩選
 
 ```bash
-curl http://127.0.0.1:8000/tasks
+curl "http://127.0.0.1:8000/tasks"
 curl "http://127.0.0.1:8000/tasks?status=open"
 ```
 
-What you should notice:
+第一個請求應回傳所有任務；第二個應只回傳 `open` 任務。起始版本的篩選結果不正確。
 
-- The first command returns all tasks
-- The second command should return only open tasks
-- In the starter code, the filtered result is incorrect
+> 請重現 GET /tasks 的狀態篩選錯誤，說明成因、實作修正，並重新執行請求驗證結果。
 
-Suggested Codex prompts:
-
-- `Reproduce the status filter bug on GET /tasks, explain why it happens, fix it, and verify the fix.`
-- `The status filter on GET /tasks is not working. Find the bug, patch it, and show me the diff before I approve it.`
-
-#### Bug B: Completing a task does not persist
-
-Ask Codex to run:
+### 錯誤 B：完成狀態未持久化
 
 ```bash
-curl -X POST http://127.0.0.1:8000/tasks/1/complete
-curl http://127.0.0.1:8000/tasks/1
+curl -X POST "http://127.0.0.1:8000/tasks/1/complete"
+curl "http://127.0.0.1:8000/tasks/1"
 ```
 
-What you should notice:
+第一個請求看起來成功，但另一次 GET 仍應能讀到 `done` 狀態及完成時間。起始版本沒有正確保存完成狀態。
 
-- The completion endpoint appears to succeed
-- The follow-up GET request should show task `1` as `done`
-- In the starter code, the completed state is not saved correctly
+> 請重現將任務標為完成後狀態未持久化的錯誤，診斷根本原因、實作修正，並驗證任務之後仍維持完成狀態。
 
-Suggested Codex prompts:
+## 任務三：新增搜尋功能
 
-- `Reproduce the complete-task persistence bug, diagnose the root cause, implement the fix, and verify that the task stays done afterward.`
-- `Check whether POST /tasks/{task_id}/complete updates the stored data correctly. If not, fix it and rerun the API calls to prove it works.`
+請為 `GET /tasks` 實作選用的 `q` 關鍵字搜尋篩選條件，採用精簡、清楚的實作方式。
 
-What Codex should do for you in this task:
+需求：
 
-- run the failing API calls
-- inspect the relevant source files
-- explain the bug in terms of code behavior
-- edit the code
-- rerun the API calls to confirm the fix
+1. 不區分大小寫。
+2. 回傳符合 `q` 搜尋條件的任務。
+3. 搜尋能搭配 `status` 狀態篩選條件。
+4. 省略 `q` 時，維持原有行為。
 
-### Task 3: Add New Functionality
-
-Add search support to the task list endpoint.
-
-#### Feature to implement
-
-Update `GET /tasks` so that the optional `q` query parameter filters tasks by:
-
-- title
-- description
-
-Requirements:
-
-- matching should be case-insensitive
-- the search should return tasks where `q` appears anywhere in the title or description
-- it should work together with the `status` filter
-- if `q` is omitted, existing behavior should stay the same
-
-Example desired behavior:
+預期行為範例：
 
 ```bash
 curl "http://127.0.0.1:8000/tasks?q=launch"
 curl "http://127.0.0.1:8000/tasks?status=open&q=plan"
+curl "http://127.0.0.1:8000/tasks?q=hi"
 ```
 
-Suggested Codex prompts:
+> 請為 GET /tasks 實作 q 搜尋篩選條件，依照上述需求使用最精簡、清楚的方式，並驗證單獨搜尋、搭配狀態及省略 q 的行為。
 
-- `Implement the q search filter for GET /tasks, including case-insensitive matching across title and description, then verify it with curl requests.`
-- `Propose the smallest clean implementation for the q filter, apply it, and test that it works with the status filter.`
-- `Add case-insensitive search across title and description in the task service and show me the final diff.`
+## 任務四：審查並提交修改
 
-What Codex should do for you in this task:
+先請 Codex 檢查 `data/tasks.json` 是否只是因為測試 API 而變更。確認後，再還原不應提交的測試資料，保留預期的程式與文件修改。
 
-- identify where the feature belongs
-- implement the code change
-- preserve existing behavior when `q` is omitted
-- test search-only and combined search-plus-status behavior
-
-### Task 4: Commit Your Changes
-
-After your fixes and feature work are complete, have Codex prepare the Git workflow for you.
-
-Before committing, ask Codex to check whether `data/tasks.json` changed only because you exercised the API during testing. If it did, restore that file so your final commit contains code and documentation changes, not runtime data churn.
-
-Ask Codex to:
-
-- create a new branch
-- review whether `data/tasks.json` should be reverted
-- show the changed files
-- summarize the edits
-- create a commit once you approve the diff
-
-Commands Codex should run:
+> 請審查修改差異，確認修正與搜尋功能已完成。檢查是否需要還原測試造成的資料變動，並在我核准差異後建立提交。
 
 ```bash
 git checkout -b codex/lab-fixes
 git status
+git diff
+```
+
+審查確認後：
+
+```bash
 git add .
 git commit -m "Fix task bugs and add search filter"
-git push origin codex/lab-fixes
 ```
 
-If you forked the repository at the start of the lab, you can then open a pull request from your branch.
+做到本機提交即可完成這個任務，不必推送到 GitHub。
 
-Suggested cleanup prompt before the commit:
+### 選用：推送到自己的 Fork
 
-- `Check whether data/tasks.json changed only because of runtime testing. If so, restore it before we commit.`
-
-Suggested Codex prompts:
-
-- `Create a new branch named codex/lab-fixes, review the diff, and suggest a concise commit message.`
-- `Review my uncommitted changes, tell me if the bug fixes and search feature are complete, then commit them with a clear message.`
-- `Prepare this repo for a pull request by summarizing the user-visible and code-level changes.`
-
-## Verification
-
-Use the commands below after you finish the lab, or ask Codex to run them and summarize the results.
-
-Suggested verification prompt:
-
-- `Run the verification steps for this lab and tell me whether the repository now behaves correctly.`
-
-Note: the completion endpoint writes to `data/tasks.json` after you fix Bug B. That is expected during testing. Just make sure you ask Codex to review that file before the final commit.
-
-### Verify the application still runs
+若一開始採用 Fork 流程，先檢查遠端：
 
 ```bash
-uvicorn app.main:app --reload
+git remote -v
 ```
 
-### Verify Bug A is fixed
+確認 `origin` 的 push 網址屬於自己的 Fork，再執行：
 
 ```bash
-curl "http://127.0.0.1:8000/tasks?status=open"
-curl "http://127.0.0.1:8000/tasks?status=done"
+git push -u origin codex/lab-fixes
 ```
 
-Expected result:
+這會把 `codex/lab-fixes` 分支推送到自己的 Fork，不會直接修改講師或原作者儲存庫的 `main`。若 `origin` 指向別人的儲存庫，先修正目的地再推送。
 
-- `status=open` returns only open tasks
-- `status=done` returns only completed tasks
+若使用 ZIP 進行練習，停在本機提交即可；不要直接套用上述推送步驟。若要繼續使用 Fork，請先建立並 clone 自己的 Fork，再將已完成的修改移到該副本。
 
-### Verify Bug B is fixed
+課堂練習不要求對來源儲存庫提出 Pull Request。
 
-```bash
-curl -X POST http://127.0.0.1:8000/tasks/3/complete
-curl http://127.0.0.1:8000/tasks/3
-```
+## 完成前的驗證
 
-Expected result:
+請 Codex 執行並整理以下檢查：
 
-- The second response shows `"status": "done"`
-- The task also includes a non-null `completed_at`
+- 應用程式能啟動，`/health` 回傳 `{"status":"ok"}`。
+- `status=open` 只回傳未完成任務；`status=done` 只回傳已完成任務。
+- 將任務標為完成後，另一次 GET 仍顯示 `done` 與完成時間。
+- 搜尋不區分大小寫，能搭配狀態篩選，省略 `q` 時維持原有行為。
+- 最終提交只包含預期的修改。
 
-### Verify the new feature works
-
-```bash
-curl "http://127.0.0.1:8000/tasks?q=launch"
-curl "http://127.0.0.1:8000/tasks?q=report"
-curl "http://127.0.0.1:8000/tasks?status=open&q=plan"
-```
-
-Expected result:
-
-- each request returns only tasks whose title or description matches the query
-- search remains case-insensitive
-- combined filters behave correctly
-
-If you are using Codex Cloud, you can use the same prompts. Codex should still inspect the repository, edit files, and run the verification commands in the workspace environment.
-
-## Example Workflow in Codex
-
-If you want a simple path through the lab, try this sequence:
-
-1. Ask Codex to set up the repository and start the app.
-2. Ask Codex to explain the repository structure.
-3. Ask Codex to trace the `GET /tasks` request flow.
-4. Ask Codex to reproduce Bug A, diagnose it, patch it, and verify the result.
-5. Ask Codex to reproduce Bug B, diagnose it, patch it, and verify the result.
-6. Ask Codex to implement the `q` search feature and test it with API calls.
-7. Ask Codex to review the final diff and summarize the completed work.
-8. Ask Codex to create a branch and commit the changes.
-
-## Notes for Learners
-
-- You do not need to understand every line of code before asking Codex for help.
-- The goal of the lab is to practice directing Codex effectively while still validating the results yourself.
-- Strong prompts are action-oriented: ask Codex to inspect, explain, fix, verify, and summarize.
-- Treat Codex like an engineering teammate: delegate the work, then review the output carefully.
-- The canonical starting point for the lab is `github.com/pavlinhristov/CodexLab`.
-- Use the API docs at `http://127.0.0.1:8000/docs` if you prefer testing from a browser instead of `curl`.
+記下測試指令、回應結果與提交的 SHA，作為課堂練習紀錄。
