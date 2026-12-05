@@ -17,29 +17,13 @@
 - Git。
 - Python 3.11 或更新版本。
 - 可使用 Codex 的環境。
-- 若選擇 Fork 與推送流程，需要 GitHub 帳號；使用 ZIP 進行本機練習不需要。
+- GitHub 帳號，用於建立自己的 Fork。
 
 ## 取得專案
 
 本版本儲存庫：[CodexLab_traditional_chinese](https://github.com/samliao-openai/CodexLab_traditional_chinese)。
 
-以下兩種方式擇一即可。
-
-### 方式一：下載 ZIP
-
-下載講師提供的學員發送包並完整解壓縮，使用其中的 `CodexLab` 資料夾。也可以在本版本的 GitHub 頁面選擇 **Code → Download ZIP**，解壓縮後開啟專案資料夾。
-
-在專案資料夾中開啟終端機，請 Codex 初始化 Git 並記錄起始檔案：
-
-```bash
-git init -b main
-git add .
-git commit -m "Initial workshop files"
-```
-
-只有下載 ZIP、尚未初始化 Git 的副本需要這個步驟。若 Git 要求姓名與電子郵件，請設定你希望記錄在提交中的資訊，再重新提交。
-
-### 方式二：Fork 到自己的 GitHub
+### Fork 到自己的 GitHub
 
 1. 在講師提供的 traditional_chinese 版本儲存庫頁面按 **Fork**，選擇自己的帳號並建立副本。
 2. 到自己的 Fork 頁面按 **Code**，複製 HTTPS 網址。
@@ -51,7 +35,7 @@ cd CodexLab
 git remote -v
 ```
 
-確認 `origin` 顯示的是自己的 GitHub 帳號與 Fork。透過 clone 取得的副本已包含 Git 紀錄，不需要再執行 `git init` 或建立起始提交。
+確認 `origin` 顯示的是自己的 GitHub 帳號與 Fork。
 
 `origin` 是遠端儲存庫的名稱。clone 自己的 Fork 後，`origin` 就指向自己的 Fork；它不代表原作者的儲存庫。若另外設定 `upstream`，通常用來指向來源儲存庫。[GitHub 官方說明](https://docs.github.com/en/pull-requests/how-tos/work-with-forks/configuring-a-remote-repository-for-a-fork)
 
@@ -192,7 +176,7 @@ git commit -m "Fix task bugs and add search filter"
 
 ### 選用：推送到自己的 Fork
 
-若一開始採用 Fork 流程，先檢查遠端：
+推送前，先檢查遠端：
 
 ```bash
 git remote -v
@@ -205,8 +189,6 @@ git push -u origin codex/lab-fixes
 ```
 
 這會把 `codex/lab-fixes` 分支推送到自己的 Fork，不會直接修改講師或原作者儲存庫的 `main`。若 `origin` 指向別人的儲存庫，先修正目的地再推送。
-
-若使用 ZIP 進行練習，停在本機提交即可；不要直接套用上述推送步驟。若要繼續使用 Fork，請先建立並 clone 自己的 Fork，再將已完成的修改移到該副本。
 
 課堂練習不要求對來源儲存庫提出 Pull Request。
 
